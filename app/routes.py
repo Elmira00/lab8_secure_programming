@@ -20,7 +20,7 @@ def products():
 @bp.get("/search")
 def search():
     term = request.args.get("q", "")
-    query = "SELECT id, name, price FROM products WHERE name LIKE '%" + term + "%'"
+    query = "SELECT id, name, price FROM products WHERE name LIKE ?"
     with get_connection() as conn:
-        rows = conn.execute(query).fetchall()
+        rows = conn.execute(query, (f"%{term}%",)).fetchall()
     return jsonify([{"id": r[0], "name": r[1], "price": r[2]} for r in rows])
