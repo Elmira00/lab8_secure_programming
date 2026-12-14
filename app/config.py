@@ -1,2 +1,2 @@
-﻿SECRET_KEY = "dev-key"
-API_TOKEN = "LAB_SECRET_A1B2C3D4E5F6G7H8"
+﻿import os
+SECRET_KEY = os.getenv("SECRET_KEY", "dev-key")

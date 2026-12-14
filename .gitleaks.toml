@@ -1,0 +1,7 @@
+﻿title = "SecureShop Lab Rules"
+
+[[rules]]
+id = "secureshop-test-secret"
+description = "Detects the laboratory test secret"
+regex = '''LAB_SECRET_[A-Z0-9]{16}'''
+keywords = ["LAB_SECRET_"]
